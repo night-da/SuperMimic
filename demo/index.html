@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Q1 · Live Imagination</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.js"}}
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-label="Q1 motion comparison viewer"></canvas>
+
+  <header id="legend" class="chrome">
+    <h1>Q1 · Live Imagination</h1>
+    <div class="segments glass" aria-label="visible layers">
+      <button id="worldToggle" class="segment" type="button" aria-pressed="true" title="toggle world model (w)">
+        <span class="dot world"></span>World model
+      </button>
+      <button id="goalToggle" class="segment is-off" type="button" aria-pressed="false" title="toggle goal pose (g)">
+        <span class="dot goal"></span>Goal
+      </button>
+      <button id="simToggle" class="segment" type="button" aria-pressed="true" title="toggle MuJoCo rollout (s)">
+        <span class="dot sim"></span><span id="simLabel">MuJoCo</span>
+      </button>
+    </div>
+    <p id="stepReadout">LOADING MOTIONS</p>
+  </header>
+
+  <button id="viewResetButton" class="top-pill glass chrome" type="button" title="reset camera view (v)">
+    <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M9 1.8v2.2M9 14v2.2M1.8 9H4M14 9h2.2"/></svg>
+    <span>Reset view</span>
+  </button>
+
+  <section id="modeCaption" class="mode-caption" aria-hidden="true">
+    <h2 id="modeCaptionTitle"></h2>
+    <p id="modeCaptionBody"></p>
+  </section>
+
+  <div id="notice" class="notice glass" hidden>
+    <strong>World model data is not in this replay.</strong>
+    <span>Export rollouts from your trained checkpoint to reveal the blue robot.</span>
+  </div>
+
+  <nav id="dock" class="dock glass chrome" aria-label="playback controls">
+    <button id="resetButton" class="icon-button" type="button" aria-label="Restart motion" title="restart (r)">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 9a5 5 0 1 0 1.7-3.8M2.7 2.8v3.8h3.8"/></svg>
+    </button>
+    <button id="playButton" class="icon-button" type="button" aria-label="Pause" title="play / pause (space)"></button>
+    <span class="divider context-divider"></span>
+
+    <section id="contextControls" class="context glass dense" aria-label="replay controls">
+      <label class="timeline-control">
+        <input id="timelineSlider" type="range" min="0" max="1" step="0.01" value="0" aria-label="Timeline scrubber">
+        <output id="timeReadout">0.00s / 0.00s</output>
+      </label>
+      <button id="speedButton" class="speed-button" type="button" title="playback speed ([ / ])">1.0×</button>
+    </section>
+
+    <button id="contextButton" class="icon-button mobile-only" type="button" aria-label="Replay controls">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 13h12"/><circle cx="7" cy="5" r="2"/><circle cx="12" cy="13" r="2"/></svg>
+    </button>
+    <span class="divider"></span>
+    <button id="motionsButton" class="motions-button" type="button" aria-expanded="false">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg>
+      <span><small id="motionCategory"></small><b id="motionName">Motions</b></span>
+    </button>
+
+    <section id="motionSheet" class="motion-sheet glass dense" hidden>
+      <label class="search-field">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="4.8"/><path d="m11.5 11.5 3.4 3.4"/></svg>
+        <input id="motionFilter" type="search" placeholder="Filter motions" autocomplete="off">
+      </label>
+      <div id="motionList" class="motion-list"></div>
+      <span id="sheetFoot" class="sheet-foot">Q1 · Precomputed Rollout Comparison</span>
+    </section>
+  </nav>
+
+  <div id="loader" class="loader glass dense" role="status">
+    <span id="loaderMessage">LOADING…</span>
+    <i><b id="loaderBar"></b></i>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

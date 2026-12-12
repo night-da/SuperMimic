@@ -1,0 +1,49 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Environments
+.env
+.env.*
+!.env.example
+.venv/
+
+# Test & linter caches
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+
+# Editors & OS
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local Tooling & Project Artifacts
+.mcp-trash/
+/work/
+/data/
+/demo/data/
+
+# Motion capture, model weights, video renders, and archives
+*.bvh
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.mp4
+*.avi
+*.mov
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z

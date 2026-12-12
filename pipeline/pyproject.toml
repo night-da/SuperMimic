@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "q1-pipeline"
+version = "0.1.0"
+description = "Hardware-feasible screening, frozen-lower-body dual-XML arm cleaning, 50 Hz SuperMimic export, and balanced subset builder for Primebot Q1."
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "mujoco>=3.1",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+render = ["imageio>=2.31", "imageio-ffmpeg>=0.4.9", "opencv-python-headless>=4.8"]
+dev = ["pytest>=8.0", "ruff>=0.14"]
+
+[project.scripts]
+q1-pipeline = "q1_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

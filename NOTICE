@@ -1,0 +1,25 @@
+SuperMimic
+
+Copyright 2026 SuperMimic contributors
+
+This repository provides an end-to-end human-to-Q1 whole-body motion pipeline
+(UMR retargeting integration, multi-stage hardware-feasible arm collision cleaning,
+SuperMimic training/evaluation/ONNX export, and a Three.js 3D web viewer).
+
+Upstream acknowledgements:
+- QyroTech/SuperMimic (MIT, see LICENSES/MIT-SuperMimic.txt): Q1 training codebase
+  under training/src/ (formerly PrimebotTech/SuperMimic).
+- UMR / Unified Motion Retargeter (MIT, see LICENSES/MIT-UMR.txt): external
+  retargeting frontend; batch defaults under retargeting/ are adapted from UMR.
+- Three.js (MIT, see demo/vendor/THREE-LICENSE.txt): browser 3D rendering library
+  bundled in demo/vendor/.
+- Primebot Q1 V3 model assets (assets/q1_v3/): robot MuJoCo XMLs and STL meshes
+  originate from the Q1 vendor release and remain the property of their respective
+  owners.
+- HybridRobotics/SuperMimic (Apache-2.0): world-model imitation tracking method
+  and reference architecture.
+
+BONES-SEED motion data and any derived trajectories or trained model weights are
+intentionally excluded from this repository. Motion manifests and aggregate
+statistics describe the selection and evaluation. Users must obtain BONES-SEED
+directly under its own license agreement.
